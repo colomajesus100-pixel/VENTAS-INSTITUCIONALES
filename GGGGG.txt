@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Ventas Institucionales - Unicomer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ==========================================================================
+           CONFIGURACIÓN BASE - ESTILO CONSULTORÍA ESTRATÉGICA
+           ========================================================================== */
+        * { 
+            box-sizing: border-box; 
+        }
+        
+        body {
+            background-color: #0f172a;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 40px;
+            margin: 0;
+            padding: 50px 0;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        /* Contenedor fijo con relación de aspecto 16:9 (Proyector / Pantalla) */
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #ffffff;
+            border-radius: 6px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            padding: 50px 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Detalle geométrico de fondo decorativo corporativo */
+        .slide-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #001A3F 0%, #003366 100%);
+            clip-path: polygon(0 0, 100% 0, 100% 12%, 0 85%);
+            opacity: 0.03;
+            z-index: 0;
+        }
+
+        .slide-container > * { 
+            position: relative; 
+            z-index: 1; 
+        }
+
+        /* ==========================================================================
+           TIPOGRAFÍA Y PALETA DE COLORES (Corporativo Unicomer)
+           ========================================================================== */
+        h1, h2, h3, h4 {
+            color: #001A3F;
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+        }
+
+        .slide-title {
+            font-size: 34px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.5px;
+            border-bottom: 4px solid #0056B3;
+            padding-bottom: 10px;
+            margin-bottom: 30px;
+            width: 100%;
+        }
+
+        p, li {
+            color: #334155;
+            font-size: 19px;
+            line-height: 1.5;
+        }
+
+        /* Área de contenido dinámico */
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            justify-content: center;
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           ESTRUCTURAS Y GRIDS DE LAS DIAPOSITIVAS
+           ========================================================================== */
+        
+        /* Sistema de Bloques / Tarjetas */
+        .tiled-content {
+            display: flex;
+            gap: 25px;
+            width: 100%;
+        }
+
+        .tile {
+            background-color: #F8FAFC;
+            border-top: 5px solid #0056B3;
+            border-radius: 4px;
+            padding: 30px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        .tile .icon { 
+            color: #0056B3; 
+            font-size: 40px; 
+        }
+        
+        .tile h3 { 
+            font-size: 22px; 
+            font-weight: 700; 
+        }
+
+        /* NUEVA ESTRUCTURA: GRID DE FLUJO DE PROCESO OPERATIVO (6 ETAPAS) */
+        .process-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            width: 100%;
+        }
+
+        .process-card {
+            background: #ffffff;
+            border: 1px solid #E2E8F0;
+            border-left: 5px solid #0056B3;
+            border-radius: 6px;
+            padding: 18px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            position: relative;
+        }
+
+        .process-card .step-number {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #E2E8F0;
+            color: #001A3F;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .process-card h3 {
+            font-size: 18px;
+            color: #001A3F;
+            padding-right: 30px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .process-card h3 i {
+            color: #0056B3;
+            font-size: 16px;
+        }
+
+        .process-meta {
+            font-size: 14px;
+            background-color: #F8FAFC;
+            padding: 10px;
+            border-radius: 4px;
+            border-left: 3px solid #38BDF8;
+        }
+
+        .process-meta p {
+            margin: 3px 0;
+            font-size: 13px;
+            color: #334155;
+        }
+
+        .process-meta strong {
+            color: #001A3F;
+        }
+
+        /* Tablas de Datos Financieros */
+        table { 
+            width: 100%; 
+            border-collapse: collapse; 
+            margin-top: 10px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+        }
+        
+        th { 
+            background-color: #001A3F; 
+            color: #ffffff; 
+            padding: 15px; 
+            text-align: left; 
+            font-size: 18px; 
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        td { 
+            border-bottom: 1px solid #E2E8F0; 
+            padding: 15px; 
+            font-size: 18px; 
+            background-color: #ffffff;
+        }
+        
+        tr:nth-child(even) td { 
+            background-color: #F8FAFC; 
+        }
+
+        /* Línea de Tiempo (Flujos de Procesos Secundarios) */
+        .timeline-layout {
+            display: flex;
+            justify-content: space-between;
+            position: relative;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .timeline-line {
+            background-color: #E2E8F0;
+            height: 4px;
+            left: 0;
+            position: absolute;
+            top: 30px;
+            width: 100%;
+            z-index: 0;
+        }
+
+        .timeline-item {
+            background: #ffffff;
+            border: 2px solid #0056B3;
+            border-radius: 6px;
+            padding: 15px;
+            position: relative;
+            width: 22%;
+            z-index: 1;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+        }
+
+        .timeline-number {
+            background-color: #0056B3;
+            color: #ffffff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        /* Diapositivas Especiales (Portadas) */
+        .title-slide { 
+            background-color: #001A3F; 
+            color: #ffffff; 
+            text-align: center; 
+            justify-content: center; 
+        }
+        
+        .title-slide h1 { 
+            color: #ffffff; 
+            font-size: 64px; 
+            font-weight: 700;
+            letter-spacing: -1.5px; 
+            margin-top: 10px;
+        }
+        
+        .title-slide p { 
+            color: #94A3B8; 
+            font-size: 22px; 
+            margin: 0;
+        }
+
+        .section-title-slide { 
+            background-color: #F1F5F9; 
+            border-left: 24px solid #0056B3; 
+            justify-content: center; 
+        }
+        
+        .section-title-slide h2 { 
+            font-size: 52px; 
+            font-weight: 700;
+            line-height: 1.1;
+        }
+
+        /* Elementos Estadísticos o de Enfoque */
+        .highlight-large-number { 
+            color: #0056B3; 
+            font-size: 100px; 
+            font-weight: 700; 
+            line-height: 1; 
+        }
+
+        /* Pie de Diapositiva Corporativo */
+        .footer-mark {
+            position: absolute;
+            bottom: 20px;
+            left: 60px;
+            right: 60px;
+            display: flex;
+            justify-content: space-between;
+            color: #94A3B8;
+            font-size: 13px;
+            border-top: 1px solid #E2E8F0;
+            padding-top: 12px;
+        }
+
+        /* NUEVA ESTRUCTURA: INSTRUCTIVO CON COLUMNAS Y CHECKLIST */
+        .instruction-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            width: 100%;
+            align-items: start;
+        }
+
+        .instruction-column h3 {
+            color: #0056B3;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .instruction-column h3 i {
+            font-size: 24px;
+        }
+
+        .instruction-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .instruction-list li {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 18px;
+            align-items: flex-start;
+            padding: 12px;
+            background-color: #F8FAFC;
+            border-radius: 4px;
+            border-left: 3px solid #0056B3;
+        }
+
+        .instruction-list li .icon-step {
+            background-color: #0056B3;
+            color: #ffffff;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .instruction-list li span {
+            font-size: 16px;
+            color: #334155;
+            line-height: 1.4;
+        }
+
+        .warning-box {
+            background-color: #FEF2F2;
+            border: 2px solid #DC2626;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .warning-box h4 {
+            color: #991B1B;
+            margin: 0 0 10px 0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .warning-box p {
+            margin: 0;
+            color: #7F1D1D;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="slide-container title-slide" id="slide1">
+        <div class="content-area">
+            <p style="text-transform: uppercase; letter-spacing: 6px; color: #38BDF8; font-weight: 700; font-size: 18px;">Manual de Procedimientos Operativos</p>
+            <h1>Ventas Institucionales</h1>
+            <div style="width: 100px; height: 4px; background: #38BDF8; margin: 30px auto;"></div>
+            <p>Código: SM.CA - PR.12.02 &bull; Versión 02 &bull; Unicomer de Ecuador S.A.</p>
+        </div>
+        <div class="footer-mark">
+            <span>UNIDOM / UNICOMER</span>
+            <span>CONFIDENCIAL - USO INTERNO</span>
+        </div>
+    </div>
+
+
+    <div class="slide-container section-title-slide" id="slide2">
+        <div class="content-area">
+            <p style="text-transform: uppercase; letter-spacing: 3px; color: #0056B3; font-weight: 700; margin-bottom: 10px;">Sección 01</p>
+            <h2>Fundamentos del<br>Procedimiento Institucional</h2>
+            <p style="font-size: 22px; color: #475569; margin-top: 15px;">Objetivos estratégicos, alcance normativo y definiciones clave del negocio.</p>
+        </div>
+    </div>
+
+
+    <div class="slide-container" id="slide3">
+        <h2 class="slide-title">Objetivo y Alcance del Manual</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <h3>Objetivo General</h3>
+                    <p>Establecer y describir los lineamientos comerciales y de riesgo para la venta formal de mercadería (nueva o seminueva) a instituciones constituidas legalmente como personas jurídicas.</p>
+                </div>
+                <div class="tile" style="border-top-color: #475569;">
+                    <div class="icon" style="color: #475569;"><i class="fa-solid fa-users-gear"></i></div>
+                    <h3>Alcance de Aplicación</h3>
+                    <p>Este procedimiento es de ejecución obligatoria y estricta para las áreas de Ventas, Crédito y Cobros. Involucra de forma directa a Analistas, Jefaturas de Tienda y Gerencias Regionales.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-mark">
+            <span>Manual SM.CA - PR.12.02</span>
+            <span>Página 3</span>
+        </div>
+    </div>
+
+
+    <div class="slide-container" id="slide4">
+        <h2 class="slide-title">Definiciones y Modelos Corporativos</h2>
+        <div class="content-area">
+            <div class="tiled-content">
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h3>Garante Solidario</h3>
+                    <p>Modalidad donde la institución contratante asume de forma directa, solidaria y total la responsabilidad del recaudo y la deuda frente a Unicomer.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-file-invoice-dollar"></i></div>
+                    <h3>Agente de Retención</h3>
+                    <p>Entidad jurídica que realiza la retención de los dividendos pactados directamente del rol de pagos o nómina de sus colaboradores afiliados.</p>
+                </div>
+                <div class="tile">
+                    <div class="icon"><i class="fa-solid fa-credit-card"></i></div>
+                    <h3>Línea TXC</h3>
+                    <p>Sistema interno de asignación de cuotas bajo parámetros similares a una tarjeta de crédito corporativa para agilizar compras recurrentes.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-mark">
+            <span>Conceptos de Riesgo</span>
+            <span>Página 4</span>
+        </div>
+    </div>
+
+
+    <div class="slide-container" id="slide5">
+        <h2 class="slide-title">Políticas y Reglas de Negocio Inviolables</h2>
+        <div class="content-area">
+            <div style="display: flex; gap: 50px; align-items: center;">
+                <div style="flex: 0 0 30%; text-align: center;">
+                    <div class="highlight-large-number">100%</div>
+                    <p style="font-weight: 700; font-size: 22px; color: #001A3F; margin-top: 10px;">Validación e Integridad en Sistema SIAR</p>
+                </div>
+                <div style="flex: 1; border-left: 2px solid #E2E8F0; padding-left: 50px;">
+                    <ul style="list-style: none; padding: 0; margin: 0;">
+                        <li style="margin-bottom: 25px; display: flex; gap: 20px; align-items: flex-start;">
+                            <i class="fa-solid fa-circle-check" style="color: #0056B3; margin-top: 6px; font-size: 22px;"></i>
+                            <span>Todo convenio comercial e institucional debe registrarse y cargarse obligatoriamente de forma completa en la plataforma <strong>SIAR</strong>.</span>
+                        </li>
+                        <li style="margin-bottom: 25px; display: flex; gap: 20px; align-items: flex-start;">
+                            <i class="fa-solid fa-circle-check" style="color: #0056B3; margin-top: 6px; font-size: 22px;"></i>
+                            <span>Los convenios tienen una <strong>vigencia máxima de 1 año</strong> calendario. Cualquier extensión requiere el visto bueno formal de la Gerencia de Crédito.</span>
+                        </li>
+                        <li style="margin-bottom: 0; display: flex; gap: 20px; align-items: flex-start;">
+                            <i class="fa-solid fa-circle-check" style="color: #0056B3; margin-top: 6px; font-size: 22px;"></i>
+                            <span>Toda transacción comercial relacionada debe facturarse exclusivamente mediante el canal denominado <strong>"INSTITUCIÓN"</strong>.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-mark">
+            <span>Políticas de Cumplimiento</span>
+            <span>Página 5</span>
+        </div>
+    </div>
+
+
+    <div class="slide-container section-title-slide" id="slide6_sec">
+        <div class="content-area">
+            <p style="text-transform: uppercase; letter-spacing: 3px; color: #0056B3; font-weight: 700; margin-bottom: 10px;">Sección 02</p>
+            <h2>Estructura del Proceso<br>y Flujo de Operaciones</h2>
+            <p style="font-size: 22px; color: #475569; margin-top: 15px;">Matriz de atribuciones, fases del flujo comercial y análisis del riesgo de crédito.</p>
+        </div>
+    </div>
+
+
+    <div class="slide-container" id="slide7_proceso" style="height: auto; min-height: 720px; padding-bottom: 40px;">
+        <h2 class="slide-title">Flujo del Proceso de Ventas e Involucrados</h2>
+        <div class="content-area">
+            <div class="process-grid">
+                
+                <div class="process-card">
+                    <div class="step-number">1</div>
+                    <h3><i class="fa-solid fa-file-lines"></i> Entregar Cotización</h3>
+                    <div class="process-meta">
+                        <p><strong>Encargado:</strong> Ejecutivo de Ventas</p>
+                        <p><strong>¿Cómo?:</strong> Usando formato formalizado FR.05 con precios institucionales.</p>
+                        <p><strong>¿Cuándo?:</strong> Ante la solicitud explícita de una entidad jurídica interesada.</p>
+                        <p><strong>¿Por qué?:</strong> Formalizar la propuesta comercial y asegurar margen corporativo.</p>
+                    </div>
+                </div>
+
+                <div class="process-card">
+                    <div class="step-number">2</div>
+                    <h3><i class="fa-solid fa-file-signature"></i> Generar Solicitud Compra</h3>
+                    <div class="process-meta">
+                        <p><strong>Encargado:</strong> Jefe de Tienda / Vendedor</p>
+                        <p><strong>¿Cómo?:</strong> Levantando los datos base y requisitos legales de la institución externa.</p>
+                        <p><strong>¿Cuándo?:</strong> Una vez que la cotización inicial es aceptada verbalmente.</p>
+                        <p><strong>¿Por qué?:</strong> Registrar el interés real y dar inicio al expediente institucional.</p>
+                    </div>
+                </div>
+
+                <div class="process-card">
+                    <div class="step-number">3</div>
+                    <h3><i class="fa-solid fa-paste"></i> Generar Orden Compra</h3>
+                    <div class="process-meta">
+                        <p><strong>Encargado:</strong> Institución (Cliente)</p>
+                        <p><strong>¿Cómo?:</strong> Emisión de documento oficial firmado y sellado por el Representante Legal.</p>
+                        <p><strong>¿Cuándo?:</strong> Posterior a la aprobación de la solicitud de compra interna.</p>
+                        <p><strong>¿Por qué?:</strong> Actúa como respaldo legal e irrevocable de la adquisición de bienes.</p>
+                    </div>
+                </div>
+
+                <div class="process-card">
+                    <div class="step-number">4</div>
+                    <h3><i class="fa-solid fa-calculator"></i> Solicitud Compra y Crédito</h3>
+                    <div class="process-meta">
+                        <p><strong>Encargado:</strong> Jefe de Tienda / Vendedor</p>
+                        <p><strong>¿Cómo?:</strong> Ingresando la documentación al sistema SIAR para activar el análisis.</p>
+                        <p><strong>¿Cuándo?:</strong> Recibida la Orden de Compra oficial de la institución.</p>
+                        <p><strong>¿Por qué?:</strong> Vincular la transacción comercial al módulo de evaluación de riesgos.</p>
+                    </div>
+                </div>
+
+                <div class="process-card">
+                    <div class="step-number">5</div>
+                    <h3><i class="fa-solid fa-magnifying-glass-chart"></i> Analizar Crédito</h3>
+                    <div class="process-meta">
+                        <p><strong>Encargado:</strong> Analista de Crédito / J. Tienda</p>
+                        <p><strong>¿Cómo?:</strong> Evaluando capacidad de pago y buró según escala de atribuciones (hasta o más de $15K).</p>
+                        <p><strong>¿Cuándo?:</strong> Al estar cargado el expediente completo en el sistema de riesgos.</p>
+                        <p><strong>¿Por qué?:</strong> Mitigar la probabilidad de morosidad y dictaminar viabilidad financiera.</p>
+                    </div>
+                </div>
+
+                <div class="process-card">
+                    <div class="step-number">6</div>
+                    <h3><i class="fa-solid fa-receipt"></i> Generar Factura</h3>
+                    <div class="process-meta">
+                        <p><strong>Encargado:</strong> Jefe de Tienda / Vendedor</p>
+                        <p><strong>¿Cómo?:</strong> Procesando la emisión fiscal final a través del canal exclusivo "INSTITUCIÓN".</p>
+                        <p><strong>¿Cuándo?:</strong> Al contar con el dictamen de crédito aprobado y firmado.</p>
+                        <p><strong>¿Por qué?:</strong> Perfeccionar legalmente la venta y habilitar el despacho de la mercadería.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+        <div class="footer-mark">
+            <span>Flujo Operativo Unificado</span>
+            <span>Página 6</span>
+        </div>
+    </div>
+
+
+    <div class="slide-container" id="slide8_cupos">
+        <h2 class="slide-title">Jerarquía y Niveles de Aprobación de Cupos</h2>
+        <div class="content-area">
+            <p style="margin-bottom: 20px;">Los cupos de crédito institucionales se rigen estrictamente bajo la siguiente escala de atribuciones financieras:</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Rango del Monto Solicitado (USD)</th>
+                        <th>Nivel de Autoridad Aprobadora</th>
+                        <th>Restricciones Operativas Básicas</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Hasta $5,000.00</strong></td>
+                        <td>Supervisor / Jefe de Crédito Comercial</td>
+                        <td>Aplica únicamente para ventas sin entrega inmediata de mercadería.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Hasta $15,000.00</strong></td>
+                        <td>Jefe de Crédito y Cobros Regional</td>
+                        <td>Válido para modalidades operativas con y sin entrega de productos.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Mayor a $15,000.00</strong></td>
+                        <td>Gerencia Nacional de Crédito y Cobros</td>
+                        <td>Requiere dictamen financiero e informe integral de riesgo comercial.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="footer-mark">
+            <span>Control de Riesgos</span>
+            <span>Página 7</span>
+        </div>
+    </div>
+
+
+    <div class="slide-container" id="slide9_exp">
+        <h2 class="slide-title">Gestión de Requisitos y Expedientes</h2>
+        <div class="content-area">
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 50px;">
+                <div>
+                    <h3 style="color: #0056B3; font-size: 22px; margin-bottom: 15px;">Validación de Requisitos Iniciales</h3>
+                    <p style="font-size: 18px; margin-bottom: 20px;">El Jefe de Tienda recopila los antecedentes legales indispensables de la empresa externa (RUC, nombramientos vigentes en SuperCias, cédula del Representante Legal).</p>
+                    
+                    <h3 style="color: #0056B3; font-size: 22px; margin-bottom: 15px;">Formalización del Contrato</h3>
+                    <p style="font-size: 18px;">Ningún despacho puede ser ejecutado si el contrato de compraventa no se encuentra completamente legalizado con firmas conjuntas utilizando los formatos corporativos normados FR.02 o FR.04.</p>
+                </div>
+                <div style="background-color: #F8FAFC; border-left: 4px solid #001A3F; padding: 25px; border-radius: 4px;">
+                    <h3 style="font-size: 20px; margin-bottom: 15px;"><i class="fa-solid fa-folder-open" style="margin-right: 10px; color: #0056B3;"></i>Documentos Básicos del Expediente</h3>
+                    <ul style="padding-left: 20px; font-size: 17px; line-height: 1.7;">
+                        <li>Orden de compra institucional firmada y sellada.</li>
+                        <li>Copia de Factura emitida por Unicomer.</li>
+                        <li>Copia legible de Cédula de Identidad del Representante Legal.</li>
+                        <li>Copia actualizada del RUC de la Institución contratante.</li>
+                        <li>Contrato de Compraventa debidamente legalizado (Formatos FR.02/FR.04).</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-mark">
+            <span>Expediente Digital</span>
+            <span>Página 8</span>
+        </div>
+    </div>
+
+
+    <div class="slide-container" id="slide10_cobro">
+        <h2 class="slide-title">Fase 3: Ciclo de Cobro y Liquidación Financiera</h2>
+        <div class="content-area">
+            <p>Estructura temporal estándar para el seguimiento, control de facturas y saneamiento de cartera:</p>
+            <div class="timeline-layout">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">Día T+5</h3>
+                    <p style="font-size: 15px; margin: 0;">Notificación y solicitud formal de retención fiscal y de cuotas vía correo electrónico.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">Corte</h3>
+                    <p style="font-size: 15px; margin: 0;">Generación automatizada de la Planilla de Cobro Institucional consolidada mediante SIAR.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">Validación</h3>
+                    <p style="font-size: 15px; margin: 0;">Verificación y cruce de transferencias recibidas en las cuentas bancarias de la compañía.</p>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <h3 style="font-size: 18px; margin-bottom: 8px;">Cierre</h3>
+                    <p style="font-size: 15px; margin: 0;">Emisión de recibos de caja finales y descargue de las obligaciones en el sistema contable.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-mark">
+            <span>Ciclo de Caja</span>
+            <span>Página 9</span>
+        </div>
+    </div>
+
+
+    <div class="slide-container" id="slide11_aud">
+        <h2 class="slide-title">Auditoría Interna y Régimen Disciplinario</h2>
+        <div class="content-area">
+            <div style="background-color: #FFF5F5; border-left: 6px solid #DC2626; padding: 25px; border-radius: 4px; margin-bottom: 30px;">
+                <h3 style="color: #991B1B; font-size: 22px; margin-bottom: 8px;"><i class="fa-solid fa-triangle-exclamation" style="margin-right: 12px;"></i>Clasificación de Incumplimientos</h3>
+                <p style="font-size: 18px; color: #7F1D1D; margin: 0;">Cualquier omisión, saltos en la cadena de aprobación o transacciones procesadas fuera del canal formal institucional serán sancionadas según el Reglamento Interno de Trabajo de Unicomer Ecuador.</p>
+            </div>
+            
+            <div style="display: flex; gap: 30px;">
+                <div style="flex: 1; border: 1px solid #E2E8F0; padding: 22px; border-radius: 4px; background-color: #F8FAFC;">
+                    <h4 style="margin: 0 0 10px 0; font-size: 19px; color: #0f172a;"><i class="fa-solid fa-gavel" style="margin-right: 10px; color: #64748B;"></i>Falta Moderada / Leve</h4>
+                    <p style="font-size: 15px; margin: 0; color: #475569;">La primera omisión genera amonestación escrita. La reincidencia aplica multa del 10% de la remuneración mensual. Incorporación directa al historial del colaborador.</p>
+                </div>
+                <div style="flex: 1; border: 1px solid #fee2e2; padding: 22px; border-radius: 4px; background-color: #FEF2F2;">
+                    <h4 style="margin: 0 0 10px 0; font-size: 19px; color: #991B1B;"><i class="fa-solid fa-ban" style="margin-right: 10px; color: #DC2626;"></i>Falta Gravísima</h4>
+                    <p style="font-size: 15px; margin: 0; color: #991B1B;">Cualquier acto intencional que atente contra los intereses financieros del grupo o simulación engañosa da derecho a la desvinculación vía trámite de Visto Bueno legal.</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-mark">
+            <span>Régimen Sancionatorio</span>
+            <span>Página 10</span>
+        </div>
+    </div>
+
+
+    <!-- NUEVA DIAPOSITIVA: INSTRUCTIVO DE VENTAS INSTITUCIONALES -->
+    <div class="slide-container" id="slide12_instructivo" style="height: auto; min-height: 720px; padding-bottom: 40px;">
+        <h2 class="slide-title">Instructivo Operativo de Ventas Institucionales</h2>
+        <div class="content-area">
+            <div class="instruction-grid">
+                
+                <!-- COLUMNA IZQUIERDA: PASOS PREVIOS A LA VENTA -->
+                <div class="instruction-column">
+                    <h3><i class="fa-solid fa-list-check"></i> Pasos Previos a la Venta</h3>
+                    <ul class="instruction-list">
+                        <li>
+                            <div class="icon-step">1</div>
+                            <span><strong>Identificar prospecto institucional:</strong> Validar que sea persona jurídica constituida con capacidad legal de contratar.</span>
+                        </li>
+                        <li>
+                            <div class="icon-step">2</div>
+                            <span><strong>Verificar antecedentes:</strong> Consultar historial de transacciones previas en el sistema SIAR y base de datos de cobranzas.</span>
+                        </li>
+                        <li>
+                            <div class="icon-step">3</div>
+                            <span><strong>Solicitar documentación legal:</strong> RUC, nombramiento del representante en SuperCias, cédula vigente, estados financieros básicos.</span>
+                        </li>
+                        <li>
+                            <div class="icon-step">4</div>
+                            <span><strong>Consultar con Crédito:</strong> Previamente a emitir cotización, confirmar viabilidad crediticia preliminar.</span>
+                        </li>
+                    </ul>
+
+                    <div class="warning-box">
+                        <h4><i class="fa-solid fa-exclamation-circle"></i> Restricción Crítica</h4>
+                        <p>No emitir cotización sin comprobación previa de identidad legal. Esto viola normas de prevención de fraude.</p>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA: PASOS DE EJECUCIÓN Y CIERRE -->
+                <div class="instruction-column">
+                    <h3><i class="fa-solid fa-handshake"></i> Ejecución y Cierre de Venta</h3>
+                    <ul class="instruction-list">
+                        <li>
+                            <div class="icon-step">5</div>
+                            <span><strong>Emitir cotización formal:</strong> Usar formato FR.05, indicar plazo de validez (máx. 10 días), detalle de productos y precios institucionales.</span>
+                        </li>
+                        <li>
+                            <div class="icon-step">6</div>
+                            <span><strong>Recibir Orden de Compra:</strong> Documento oficial firmado por representante legal. Debe incluir montos, cantidades y términos de entrega.</span>
+                        </li>
+                        <li>
+                            <div class="icon-step">7</div>
+                            <span><strong>Cargar en SIAR:</strong> Registrar solicitud de crédito con todos los anexos escaneados (OC, cédula, RUC, documentos vigentes).</span>
+                        </li>
+                        <li>
+                            <div class="icon-step">8</div>
+                            <span><strong>Obtener aprobación de Crédito:</strong> Esperar dictamen firmado. Si hay observaciones, subsanarlas antes de proceder.</span>
+                        </li>
+                        <li>
+                            <div class="icon-step">9</div>
+                            <span><strong>Emitir factura en canal INSTITUCIÓN:</strong> Solo tras aprobación. Coordinar despacho. Mantener copia en expediente digital.</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+        <div class="footer-mark">
+            <span>Instructivo Operativo Detallado</span>
+            <span>Página 11</span>
+        </div>
+    </div>
+
+
+    <div class="slide-container title-slide" id="slide13_fin">
+        <div class="content-area" style="text-align: center;">
+            <div style="font-size: 65px; color: #38BDF8; margin-bottom: 20px;">
+                <i class="fa-solid fa-circle-question"></i>
+            </div>
+            <h2 style="color: #ffffff; font-size: 46px; margin-bottom: 15px;">¿Preguntas o Dudas?</h2>
+            <p style="color: #94A3B8; font-size: 22px; max-width: 700px; margin: 0 auto 35px;">El cumplimiento riguroso de cada directriz garantiza la mitigación integral del riesgo crediticio institucional.</p>
+            
+            <div style="font-size: 16px; color: #64748B;">
+                <p style="margin: 5px 0;">Desarrollado por: Dirección de Riesgos y Control Interno</p>
+                <p style="margin: 5px 0;">Unicomer de Ecuador S.A. &copy; 2026</p>
+            </div>
+        </div>
+        <div class="footer-mark">
+            <span>Fin de la Presentación</span>
+            <span>Manual SM.CA - PR.12.02</span>
+        </div>
+    </div>
+
+</body>
+</html>
